@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LECOM Dashboard</title>
+<link rel="stylesheet" href="styles.css" class="rel">
+</head>
+<body>
+<div class="dashboard">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="brand">LECOM</div>
+  </header>
+  <p class="welcome">Welcome, Admin</p>
+
+  <!-- Summary cards: JS updates the numbers via the ids -->
+  <section class="summary" aria-label="Issue summary">
+    <article class="summary-card">
+      <h2>Received Issues</h2>
+      <p class="count" id="received-count">5</p>
+    </article>
+    <article class="summary-card">
+      <h2>Pending Issues</h2>
+      <p class="count" id="pending-count">3</p>
+    </article>
+    <article class="summary-card">
+      <h2>Solved Issues</h2>
+      <p class="count" id="solved-count">2</p>
+    </article>
+  </section>
+
+  <main>
+    <!-- Data / Airtime complaints -->
+    <section class="section" aria-labelledby="airtime-title">
+      <h2 class="section-title" id="airtime-title">Data / Airtime Complaints</h2>
+      <ul class="complaint-list" id="airtime-list"></ul>
+    </section>
+
+    <!-- Network complaints -->
+    <section class="section" aria-labelledby="network-title">
+      <h2 class="section-title" id="network-title">Network Complaints</h2>
+      <ul class="complaint-list" id="network-list"> </ul>
+    </section>
+  </main>
+
+  <!-- Graphs: JS draws into #airtime-chart and #network-chart -->
+  <section class="graphs" aria-label="Solved issues over time">
+    <article class="graph-card">
+      <h2>Data / Airtime Issues Solved</h2>
+      <div class="chart">
+        <span class="axis-label y">Issues solved</span>
+        <div class="chart-plot" id="airtime-chart">
+          <div class="chart-empty">Chart data will appear here</div>
+        </div>
+        <span class="axis-label x">Time</span>
+      </div>
+    </article>
+
+    <article class="graph-card">
+      <h2>Network Issues Solved</h2>
+      <div class="chart">
+        <span class="axis-label y">Issues solved</span>
+        <div class="chart-plot" id="network-chart">
+          <div class="chart-empty">Chart data will appear here</div>
+        </div>
+        <span class="axis-label x">Time</span>
+      </div>
+    </article>
+  </section>
+
+</div>
+<script type="module" src="logic.js"></script>
+</body>
+</html>
