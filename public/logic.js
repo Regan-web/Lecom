@@ -5,7 +5,7 @@ const airtimeList = document.getElementById('airtime-list');
 const networkList = document.getElementById('network-list');
 
 
-//CHECKING NO. OF RECEIVED COUNTS WHEN THE PAGE LOADS
+//CHECKING NO. OF RECEIVED COMPLAINS WHEN THE PAGE LOADS
 const checkReceivedCounts = async () => {
  try{
     const response = await fetch ('/lecom/complaints/received');
@@ -19,7 +19,7 @@ const checkReceivedCounts = async () => {
 checkReceivedCounts();
 
 
-//CHECKING NO OF PENDING COUNTS WHEN THE PAGE LOADS
+//CHECKING NO OF PENDING COMPLAINTS WHEN THE PAGE LOADS
 const checkPendingCounts = async () => {
     try {
     const response = await fetch('/lecom/complaints/pending');
@@ -62,7 +62,7 @@ const updateComplaints = async () => {
 
         airtimeList.innerHTML += listHTML;
        } else if (complaint.category === 'Network') {
-        const listHTML = `<li class="complaint" id=${compl} data-id="n1" data-category="network">
+        const listHTML = `<li class="complaint" data-id="n1" data-category="network">
           <div>
             <h3 class="complaint-title">${complaint.type}</h3>
             <p class="complaint-details">${ complaint.details }</p>
@@ -74,9 +74,9 @@ const updateComplaints = async () => {
         networkList.innerHTML += listHTML;
        } 
     })} catch(error) {
-
+       console,log(error);
     };
-}
+       }
 
 updateComplaints();
 
