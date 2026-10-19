@@ -13,9 +13,3 @@ port: 5432
 });
 
 module.exports = pool;
-
-pool.query('SELECT NOW()').then((result) => {
-    console.log(result.rows[0]);
-}).catch((err) => {
-    console.log(err);
-});
