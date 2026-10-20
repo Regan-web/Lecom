@@ -1,8 +1,13 @@
+const dotenv = require('dotenv');
+dotenv.config({
+    path: require('path').resolve(__dirname, '.env')
+});
 const express = require('express');
 const app = express();
 app.use(express.urlencoded({ extended: false }));
 app.use(express.static('./public'));
 const {complaints} = require('./data');
+const pool = require('./database/db.js');
 
 
 app.get('/',(req,res) => {
@@ -85,16 +90,21 @@ app.post('/ussd', (req,res) => {
     else if(text.startsWith('1*1*')) {
         const details = text.split('*').slice(2).join('*');
         const complaint = {
-            id: complaints.length+1,
+            category:'Airtime', 
             phone:req.body.phoneNumber,
             type:'Airtime not received',
-            category:'Airtime',
             details: details,
-            status:'Pending',
-            createdAt:new Date()
         }
 
-        complaints.push(complaint);
+        //push the details into the Airtime_complaints table in the database
+pool.query('INSERT INTO airtime_complaints (category,phone,type,details) VALUES ($1 , $2 , $3, $4)', [
+    complaint.category,
+    complaint.phone,
+    complaint.type,
+    complaint.details
+]);
+
+    
         response += `
         END Your complaint #${complaint.id} has been received.An SMS update will be sent to you shortly `;
 
@@ -113,16 +123,20 @@ app.post('/ussd', (req,res) => {
     else if(text.startsWith('1*2*')) {
         const details = text.split('*').slice(2).join('*');
         const complaint = {
-            id: complaints.length+1,
+            category:'Airtime', 
             phone:req.body.phoneNumber,
             type:'Data bundle not received',
             details: details,
-            category:'Airtime',
-            status:'Pending',
-            createdAt:new Date()
+            
         };
         
-        complaints.push(complaint);
+         //push the details into the Airtime_complaints table in the database
+    pool.query('INSERT INTO airtime_complaints (category,phone,type,details) VALUES ($1 , $2 , $3, $4)', [
+    complaint.category,
+    complaint.phone,
+    complaint.type,
+    complaint.details
+]);
 
            response += `
         END Your complaint #${complaint.id} has been received.An SMS update will be sent to you shortly `;
@@ -142,16 +156,20 @@ app.post('/ussd', (req,res) => {
     else if (text.startsWith('1*3*')) {
         const details = text.split('*').slice(2).join('*');
         const complaint = {
-            id: complaints.length+1,
+            category:'Airtime', 
             phone:req.body.phoneNumber,
             type:'Charged twice',
             details: details,
-            status:'Pending',
-            category:'Airtime',
-            createdAt:new Date()
+        
         };
         
-        complaints.push(complaint);
+     //push the details into the Airtime_complaints table in the database
+    pool.query('INSERT INTO airtime_complaints (category,phone,type,details) VALUES ($1 , $2 , $3, $4)', [
+    complaint.category,
+    complaint.phone,
+    complaint.type,
+    complaint.details
+]);
 
            response += `
         END Your complaint #${complaint.id} has been received.An SMS update will be sent to you shortly `;
@@ -169,16 +187,20 @@ app.post('/ussd', (req,res) => {
     else if (text.startsWith('1*4*')) {
         const details = text.split('*').slice(2).join('*');
         const complaint = {
-            id: complaints.length+1,
+            category:'Airtime', 
             phone:req.body.phoneNumber,
             type:'Other',
             details: details,
-            status:'Pending',
-            category:'Airtime',
-            createdAt:new Date()
+         
         };
         
-        complaints.push(complaint);
+    //push the details into the Airtime_complaints table in the database
+    pool.query('INSERT INTO airtime_complaints (category,phone,type,details) VALUES ($1 , $2 , $3 , $4)', [
+     complaint.category,   
+    complaint.phone,
+    complaint.type,
+    complaint.details
+]);
 
            response += `
         END Your complaint #${complaint.id} has been received.An SMS update will be sent to you shortly `;
@@ -212,16 +234,20 @@ app.post('/ussd', (req,res) => {
     else if (text.startsWith('2*1*')) {
         const details = text.split('*').slice(2).join('*');
         const complaint = {
-            id: complaints.length+1,
+            category: 'Network',
             phone:req.body.phoneNumber,
             type:'No network signal',
             details: details,
-            category:'Network',
-            status:'Pending',
-            createdAt:new Date()
+           
         };
         
-        complaints.push(complaint);
+//push the details into the Airtime_complaints table in the database
+    pool.query('INSERT INTO network_complaints (category,phone,type,details) VALUES ($1 , $2 , $3, $4)', [
+    complaint.category,    
+    complaint.phone,
+    complaint.type,
+    complaint.details
+]);
 
            response += `
         END Your complaint #${complaint.id} has been received.An SMS update will be sent to you shortly `;
@@ -240,16 +266,20 @@ app.post('/ussd', (req,res) => {
     else if (text.startsWith('2*2*')) {
            const details = text.split('*').slice(2).join('*');
         const complaint = {
-            id: complaints.length+1,
+            category: 'Network',
             phone:req.body.phoneNumber,
             type:'Mobile data not working',
             details: details,
-            category:'Network',
-            status:'Pending',
-            createdAt:new Date()
+            
         };
         
-        complaints.push(complaint);
+//push the details into the Airtime_complaints table in the database
+    pool.query('INSERT INTO network_complaints (category,phone,type,details) VALUES ($1 , $2 , $3, $4)', [
+    complaint.category,
+    complaint.phone,
+    complaint.type,
+    complaint.details
+]);
 
            response += `
         END Your complaint #${complaint.id} has been received.An SMS update will be sent to you shortly`;
@@ -267,16 +297,20 @@ app.post('/ussd', (req,res) => {
     else if (text.startsWith('2*3*')) {
          const details = text.split('*').slice(2).join('*');
         const complaint = {
-            id: complaints.length+1,
+            category: 'Network',
             phone:req.body.phoneNumber,
             type:'Slow intenet',
             details: details,
-            category:'Network',
-            status:'Pending',
-            createdAt:new Date()
+           
         };
         
-        complaints.push(complaint);
+        //push the details into the Airtime_complaints table in the database
+    pool.query('INSERT INTO network_complaints (category,phone,type,details) VALUES ($1 , $2 , $3, $4)', [
+    complaint.category,
+    complaint.phone,
+    complaint.type,
+    complaint.details
+]);
 
            response += `
         END Your complaint #${complaint.id} has been received.An SMS update will be sent to you shortly`;
@@ -294,16 +328,20 @@ app.post('/ussd', (req,res) => {
     else if (text.startsWith('2*4*')) {
          const details = text.split('*').slice(2).join('*');
         const complaint = {
-            id: complaints.length+1,
+            category: 'Network',
             phone:req.body.phoneNumber,
             type:'Calls Failing',
             details: details,
-            category:'Network',
-            status:'Pending',
-            createdAt:new Date()
+        
         };
         
-        complaints.push(complaint);
+//push the details into the Airtime_complaints table in the database
+    pool.query('INSERT INTO network_complaints (category,phone,type,details) VALUES ($1 , $2 , $3 , $4)', [
+    complaint.category,
+    complaint.phone,
+    complaint.type,
+    complaint.details
+]);
 
            response += `
         END Your complaint #${complaint.id} has been received.An SMS update will be sent to you shortly`;
@@ -322,16 +360,20 @@ app.post('/ussd', (req,res) => {
     else if(text.startsWith('2*5*')) {
          const details = text.split('*').slice(2).join('*');
         const complaint = {
-            id: complaints.length+1,
+            category: 'Network',
             phone:req.body.phoneNumber,
             type:'SMS Failing',
             details: details,
-            status:'Pending',
-            category:'Network',
-            createdAt:new Date()
+          
         };
         
-        complaints.push(complaint);
+//push the details into the Airtime_complaints table in the database
+    pool.query('INSERT INTO network_complaints (category,phone,type,details) VALUES ($1 , $2 , $3 ,$4)' [
+     complaint.category,   
+    complaint.phone,
+    complaint.type,
+    complaint.details
+]);
 
            response += `
         END Your complaint #${complaint.id} has been received.An SMS update will be sent to you shortly`;
@@ -349,16 +391,20 @@ app.post('/ussd', (req,res) => {
     else if (text.startsWith('2*6*')) {
         const details = text.split('*').slice(2).join('*');
         const complaint = {
-            id: complaints.length+1,
+            category: 'Network',
             phone:req.body.phoneNumber,
             type:'Other',
             details: details,
-            status:'Pending',
-            category:'Network',
-            createdAt:new Date()
+           
         };
         
-        complaints.push(complaint);
+//push the details into the Airtime_complaints table in the database
+    pool.query('INSERT INTO network_complaints (category,phone, type,details) VALUES ($1 , $2 , $3, $4)',[
+    complaint.category,
+    complaint.phone,
+    complaint.type,
+    complaint.details
+]);
 
            response += `
         END Your complaint #${complaint.id} has been received.An SMS update will be sent to you shortly `;
@@ -379,11 +425,13 @@ app.post('/ussd', (req,res) => {
        
     } //3.1 CHECK LATEST COMPLAINT 
     else if(text === '3*1') {
+        
         const customerComplaints = complaints.filter((complaint) => {
             return complaint.phoneNumber === req.body.phoneNumber;
-        });
+        });   
+        
 
-        const latestComplaint = customerComplaints[customerComplaints.length -1];
+        const latestComplaint = customerComplaints[customerComplaints.length -1]; 
 
         response += `
         END Complaint: #${latestComplaint.id}

@@ -1,7 +1,7 @@
 -- migrate:up
 CREATE TABLE network_complaints(
 id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-category VARCHAR(100) NOT NULL,
+category VARCHAR(100) NOT NULL DEFAULT 'Network' CHECK (category IN ('Network')),
 type VARCHAR(100) NOT NULL,
 phone VARCHAR(13) NOT NULL,
 details TEXT NOT NULL,

@@ -2,7 +2,8 @@ const dotenv = require('dotenv');
 dotenv.config({path : '../.env'}); 
 const {Pool} = require('pg');
 
-console.log(typeof process.env.DB_PASSWORD);
+console.log('Password loaded:', Boolean(process.env.DB_PASSWORD));
+console.log('Environment file:', require('path').resolve(__dirname, '..', '.env'));
 
 const pool = new Pool({
 user:'postgres',
