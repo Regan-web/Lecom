@@ -8,6 +8,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use(express.static('./public'));
 const {complaints} = require('./data');
 const pool = require('./database/db.js');
+const { error } = require('console');
 
 
 app.get('/',(req,res) => {
@@ -15,6 +16,36 @@ app.get('/',(req,res) => {
         status: 'successful'
 
     });
+});
+
+
+//READING COMPLAINTS FROM THE DATABASE 
+//1 READING AIRTIME COMPLAINTS FROM THE DATABASE
+app.get('/complaints/airtimecomplaints', async (req,res) => {
+  try {
+    const result = await pool.query('SELECT * FROM airtime_complaints');
+    res.status(200).json(result.rows);
+    //result is the object containing the array with all the rows from the table
+    //rows is an array containing all the rows from the table , each is stored in an object
+  } catch (error) {
+
+    res.status(500).send({error : 'Something went wrong , we are working on it'});
+    console.log(error,error.message);
+
+  }
+});
+
+//2READING NETWORK COMPLAINTS FROM THE DATABASE
+app.get('/complaints/networkcomplaints', async(req,res) => {
+    try {
+      const result = await pool.query('SELECT * FROM network_complaints');
+      res.status(200).json(result.rows);
+      //result is the object containing the array with all the rows from the table
+    //rows is an array containing all the rows from the table , each is stored in an object
+    } catch(error) {
+     res.status(500).send({error : 'Something went wrong,we are working on it'});
+     console.log(error,error.message);
+    }
 });
 
 //UPDATING COMPLAINTS AT THE FRONT END WHEN ADMIN'S DASHBOARD LOADS
