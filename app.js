@@ -125,7 +125,9 @@ app.post('/ussd', (req,res) => {
             phone:req.body.phoneNumber,
             type:'Airtime not received',
             details: details,
-        }
+        } 
+
+      
 
         //push the details into the Airtime_complaints table in the database
 pool.query('INSERT INTO airtime_complaints (category,phone,type,details) VALUES ($1 , $2 , $3, $4)', [
