@@ -124,7 +124,7 @@ body {
 
 .complaint {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
   background: var(--surface);
@@ -147,6 +147,8 @@ body {
   color: var(--text-muted);
 }
 
+
+
 /* ==========================================================
    6. STATUS BUTTON
    JS only needs to switch data-status between
@@ -166,22 +168,25 @@ body {
   transition: background 0.15s ease, color 0.15s ease;
 }
 
-.status-btn[data-status="pending"] {
-  background: var(--pending);
-  color: #fff;
-}
-.status-btn[data-status="pending"]:hover { background: #cf3d42; }
 
-.status-btn[data-status="solved"] {
-  background: var(--solved);
-  color: #fff;
-}
-.status-btn[data-status="solved"]:hover { background: #278a5b; }
+.delete-btn{ 
+  color:#f2f3f5;
+  background: #e5484d;
+  border:none;
+  border-radius: 5px;
+  padding:10px 25px;
+ }
 
-.status-btn:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 2px;
+
+.solve-btn{ 
+  color:#f2f3f5;
+  background: #278a5b; 
+  border:none;
+  border-radius: 5px;
+  padding:10px 25px;
 }
+
+
 
 /* ==========================================================
    7. GRAPHS

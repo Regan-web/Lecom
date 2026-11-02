@@ -5,20 +5,42 @@ const airtimeList = document.getElementById('airtime-list');
 const networkList = document.getElementById('network-list');
 
 
+const receivedComplaints = [];
+const pendingComplaints = [];
+const solvedComplaints = [];
 
 const updateAirtimeComplaints = async () => {
     try{
     const response = await fetch('/complaints/airtimecomplaints');
     const complaints = await response.json();
+
+     //CHECKING NO. OF RECEIVED COMPLAINS WHEN THE PAGE LOADS
+    receivedComplaints.push(...complaints)
+    receivedCount.innerHTML = receivedComplaints.length;
+
+    //CHECKING NO OF PENDING COMPLAINTS WHEN THE PAGE LOADS
+    pendingComplaints.push(...complaints);
+    pendingCount.innerHTML = pendingComplaints.length;
+
+
+    //CHECK NO OF SOLVED ISSUES WHEN PAGE LOADS
+     solvedCount.innerHTML = solvedComplaints.length;
     complaints.forEach((complaint) => {
        
          const listHTML=  `
-             <li class="complaint" data-id="a1" data-category="airtime">
+             <li class="complaint" data-id="${ complaint.id }" data-category="airtime">
           <div>
-            <h3 class="complaint-title">${complaint.type}</h3>
-            <p class="complaint-details">${ complaint.details }</p>
+            <h3 class="complaint-title">Type: ${complaint.type}</h3>
+            <p class="complaint-details">Id: ${ complaint.id }</p>
+            <p class="complaint-details">Category: ${ complaint.category }</p>
+            <p class="complaint-details">PhoneNo: ${ complaint.phone }</p>
+            <p class="complaint-details">Date: ${ complaint.created_at }</p>
+            <p class="complaint-details">Details: ${ complaint.details }</p>
           </div>
-          <button class="status-btn" type="button" data-status="pending">${complaint.status}</button>
+             <div class="complaint-btns">
+          <button class="solve-btn" type="button">Solve</button>
+          <button class="delete-btn" type="button" data-del-id=${ complaint.id }>Delete</button
+          </div>
         </li>`
 
         airtimeList.innerHTML += listHTML;
@@ -36,26 +58,36 @@ const updateNetworkComplaints = async () => {
     const complaints = await response.json();
 
     //CHECKING NO. OF RECEIVED COMPLAINS WHEN THE PAGE LOADS
-    receivedCount.innerHTML = complaints.length;
+    receivedComplaints.push(...complaints)
+    receivedCount.innerHTML = receivedComplaints.length;
 
     //CHECKING NO OF PENDING COMPLAINTS WHEN THE PAGE LOADS
-    pendingCount.innerHTML = complaints.length;
+    pendingComplaints.push(...complaints);
+    pendingCount.innerHTML = pendingComplaints.length;
 
 
     //CHECK NO OF SOLVED ISSUES WHEN PAGE LOADS
-     solvedCount.innerHTML = complaints.length;
+     solvedCount.innerHTML = solvedComplaints.length;
 
 
 //UPDATE AND SHOW ALL THE COMPLAINTS IN THE UI
     complaints.forEach((complaint) => {
        
          const listHTML=  `
-             <li class="complaint" data-id="a1" data-category="network">
+             <li class="complaint" data-id="${ complaint.id }" data-category="network">
           <div>
-            <h3 class="complaint-title">${complaint.type}</h3>
-            <p class="complaint-details">${ complaint.details }</p>
+            <h3 class="complaint-title">Type: ${complaint.type}</h3>
+            <p class="complaint-details">Id: ${ complaint.id }</p>
+            <p class="complaint-details">Category: ${ complaint.category }</p>
+            <p class="complaint-details">PhoneNo: ${ complaint.phone }</p>
+            <p class="complaint-details">Date: ${ complaint.created_at }</p>
+            <p class="complaint-details">Details: ${ complaint.details }</p>
           </div>
-          <button class="status-btn" type="button" data-status="pending">${complaint.status}</button>
+
+          <div class="complaint-btns">
+          <button class="solve-btn" type="button">Solve</button>
+          <button class="delete-btn" type="button" data-del-id=${ complaint.id }>Delete</button>
+          </div>
         </li>`
 
         networkList.innerHTML += listHTML;
@@ -70,15 +102,10 @@ updateNetworkComplaints();
 airtimeList.addEventListener('click', (event) => {
     if (event.target.classList.contains('status-btn')) {
       solvedCount.innerHTML = Number(solvedCount.innerHTML) + 1;
-        event.target.innerHTML = 'Status: Solved';
-        event.target.classList.add('solved');
         event.target.dataset.status = 'solved';
         
-        const removeButton = document.createElement('button');
-        removeButton.innerHTML = 'REMOVE';
-        removeButton.classList.add('remove-btn');
+      
 
-        event.target.parentElement.appendChild(removeButton);
     }
 
     if (event.target.classList.contains('remove-btn')) {
@@ -92,18 +119,7 @@ airtimeList.addEventListener('click', (event) => {
 networkList.addEventListener('click', (event) => {
     if (event.target.classList.contains('status-btn')) {
       solvedCount.innerHTML = Number(solvedCount.innerHTML) + 1;
-        event.target.innerHTML = 'Status: Solved';
-        event.target.classList.add('solved');
-        event.target.dataset.status = 'solved';
-
-
-        const removeButton = document.createElement('button');
-        removeButton.innerHTML = 'REMOVE';
-        removeButton.classList.add('remove-btn');
-
-        event.target.parentElement.appendChild(removeButton);
-
-     
+    
     }
 
     if (event.target.classList.contains('remove-btn')) {

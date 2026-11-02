@@ -256,7 +256,7 @@ pool.query('INSERT INTO airtime_complaints (category,phone,type,details) VALUES 
 
     } 
     //1.No network signal 
-    else if(text === '2*') {
+    else if(text === '2*1') {
         response += `
         CON Please enter your location and describe the problem
         e.g Kisauni, no network signal for 30 minutes`
