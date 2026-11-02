@@ -48,6 +48,38 @@ app.get('/complaints/networkcomplaints', async(req,res) => {
     }
 });
 
+//DELETING AIRTIME COMPLAINTS AT THE DATABASE 
+app.delete('/airtimecomplaints/delete/:complaintId',async(req,res) => {
+
+   const id = req.params.complaintId;
+
+    try{
+     
+   const result = await pool.query('DELETE FROM airtime_complaints WHERE id=$1 RETURNING *',[id]);
+
+    if(result.rows[0].length === 0) {
+    res.status(401).json({message: `complaint ${id} does not exist`});
+   }
+  res.status(200).json({message: `complaint with id ${result.rows[0].id} has been successfully deleted`});
+    } catch(error) {
+       console.log(`Delete of complaint ${id} failed due to ${error.message}`);
+    }
+});
+//DELETING NETWORK COMPLAINTS
+app.delete('/networkcomplaints/delete/:complaintId',async(req,res) => {
+   const id = req.params.complaintId;
+
+    try{
+     
+   const result = await pool.query('DELETE FROM network_complaints WHERE id=$1 RETURNING *',[id]);
+   if(result.rows[0].length === 0) {
+    res.status(401).json({message: `complaint ${id} does not exist`});
+   }
+  res.status(200).json({message: `complaint with id ${result.rows[0].id} has been successfully deleted`});
+    } catch(error) {
+       console.log(`Delete of complaint ${id} failed due to ${error.message}`);
+    }
+});
 //UPDATING COMPLAINTS AT THE FRONT END WHEN ADMIN'S DASHBOARD LOADS
 
 //FOR TOTAL RECEIVED COMPLAINTS

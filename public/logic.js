@@ -5,9 +5,9 @@ const airtimeList = document.getElementById('airtime-list');
 const networkList = document.getElementById('network-list');
 
 
-const receivedComplaints = [];
-const pendingComplaints = [];
-const solvedComplaints = [];
+let receivedComplaints = [];
+let pendingComplaints = [];
+let solvedComplaints = [];
 
 const updateAirtimeComplaints = async () => {
     try{
@@ -99,24 +99,87 @@ const updateNetworkComplaints = async () => {
 
 updateNetworkComplaints();
 
-airtimeList.addEventListener('click', (event) => {
-    if (event.target.classList.contains('status-btn')) {
-      solvedCount.innerHTML = Number(solvedCount.innerHTML) + 1;
-        event.target.dataset.status = 'solved';
+airtimeList.addEventListener('click',async (event) => {
+    if (event.target.classList.contains('delete-btn')) {
+        const deleteButtonId = event.target.dataset.delId;
+        const complaintItem = event.target.closest('li');
+        const complaintId = complaintItem.dataset.id;
         
-      
 
-    }
 
+            const response = await fetch(`/airtimecomplaints/delete/${complaintId}`,{
+                method: 'DELETE'
+            });
+            const data = await response.json();
+            
+            console.log(`${data.message}`);
+
+
+           complaintItem.remove();
+
+            receivedComplaints = receivedComplaints.filter((complaint) => {
+              return complaint.id !== complaintId;
+            });
+
+         receivedCount.innerHTML = receivedComplaints.length;
+
+         pendingComplaints = pendingComplaints.filter((complaint) => {
+            return complaint.id !== complaintId;
+         });
+        pendingCount.innerHTML = pendingComplaints.length;
+
+        /*
     if (event.target.classList.contains('remove-btn')) {
         pendingCount.innerHTML = Number(pendingCount.innerHTML) - 1;
         receivedCount.innerHTML = Number(receivedCount.innerHTML) - 1;
         solvedCount.innerHTML = Number(solvedCount.innerHTML) - 1;
         event.target.parentElement.remove();
+    } */
+
+        
+        
+
     }
+
 });
 
-networkList.addEventListener('click', (event) => {
+
+
+networkList.addEventListener('click',async (event) => {
+
+ if (event.target.classList.contains('delete-btn')) {
+        const deleteButtonId = event.target.dataset.delId;
+        const complaintItem = event.target.closest('li');
+        const complaintId = complaintItem.dataset.id;
+
+            const response = await fetch(`/networkcomplaints/delete/${complaintId}`,{
+                method: 'DELETE'
+            });
+            const data = await response.json();
+
+            console.log(`${data.message}`);
+              
+            complaintItem.remove();
+
+            receivedComplaints = receivedComplaints.filter((complaint) => {
+              return complaint.id !== complaintId;
+            });
+
+         receivedCount.innerHTML = receivedComplaints.length;
+
+         pendingComplaints = pendingComplaints.filter((complaint) => {
+            return complaint.id !== complaintId;
+         });
+
+        pendingCount.innerHTML = pendingComplaints.length;
+
+
+        
+        
+
+    }
+
+    /*
     if (event.target.classList.contains('status-btn')) {
       solvedCount.innerHTML = Number(solvedCount.innerHTML) + 1;
     
@@ -130,5 +193,5 @@ networkList.addEventListener('click', (event) => {
         event.target.parentElement.remove();
 
 
-    }
+    }*/
 });
