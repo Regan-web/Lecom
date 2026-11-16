@@ -7,13 +7,17 @@ const bcrypt = require('bcrypt');
 route.post('/lecom/register', async(req,res) => {
     const {name,email,password,password2} = req.body;
 
+    if(!email || !name || !password || !password2) {
+        res.status(403).json({message: 'All fields must be filled!'});
+    }
+
 
     if(password !== password2) {
         res.status(500).json({message:`Error, passwords do not match`});
     }
     
-    if(password < 6) {
-        res.status(500).json({message:`Password should not be less than 6 characters`});
+    if(password < 6 || password2 < 6 ) {
+        res.status(500).json({message:'Password should not be less than 6 characters'});
 
     }
     

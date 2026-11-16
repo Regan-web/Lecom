@@ -4,19 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lecom</title>
+<link rel="stylesheet" href="/auth.css" class="rel">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 </head>
 <body>
-
-    <h1>Welcome , login here</h1>
+    <div class="form-container">      
+    
+    <h1>Welcome</h1>
 
     <form action="/lecom/login" method="post">
-        <div>
+        
             <input type="email" placeholder="Please enter your email" class="email" required>
             <input type="password" placeholder="password" class="password" required>
             <button class="form-btn" type="submit">Login</button>
-        </div>
-          <a href="/lecom/registered" class="form-link">Don't have an account? Sign-up here</a>
+        
     </form>
+           <div class="form-link">
+          <p>Don't have an account?</p>
+         <a href="/lecom/registered" class="form-link">Sign-up here</a>
+         </div>
+
+    </div>
+
     
 </body>
 </html>

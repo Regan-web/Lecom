@@ -4,19 +4,34 @@ dotenv.config({
 });
 const express = require('express');
 const app = express();
+const router = require('./routes/authRoutes.js');
 app.use(express.urlencoded({ extended: false }));
-app.use(express.static('./public'));
+app.set("view engine","ejs");
 const {complaints} = require('./data');
 const pool = require('./database/db.js');
 const { error } = require('console');
 
 
 app.get('/',(req,res) => {
-    res.status(200).json({
-        status: 'successful'
-
-    });
+   res.render('login');
 });
+
+app.use(express.static('./public'));
+
+//To load the register page when the user clicks the sign-up link in the login page
+app.get('/lecom/registered', (req,res) => {
+    res.render('register');
+});
+
+/*To load the login page when the user clicks the login link in the sign-up page
+app.get('/lecom/login', (req,res) => {
+    res.render('login');
+}); */
+
+
+
+
+
 
 
 //READING COMPLAINTS FROM THE DATABASE 
