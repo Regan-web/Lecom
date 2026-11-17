@@ -4,7 +4,8 @@ dotenv.config({
 });
 const express = require('express');
 const app = express();
-const router = require('./routes/authRoutes.js');
+const authRouter = require('./routes/sign-up.js');
+app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.set("view engine","ejs");
 const {complaints} = require('./data');
@@ -19,14 +20,17 @@ app.get('/',(req,res) => {
 app.use(express.static('./public'));
 
 //To load the register page when the user clicks the sign-up link in the login page
-app.get('/lecom/registered', (req,res) => {
+app.get('/lecom/register', (req,res) => {
     res.render('register');
 });
 
-/*To load the login page when the user clicks the login link in the sign-up page
+
+app.use('/lecom/register',authRouter);
+
+//To load the login page when the user clicks the login link in the sign-up page
 app.get('/lecom/login', (req,res) => {
     res.render('login');
-}); */
+}); 
 
 
 

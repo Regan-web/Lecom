@@ -14,7 +14,7 @@
 
     <h1 class="form-text">Sign-up</h1>
   
-    <form action="/lecom/register" method="post">
+    <form id="sign-up">
         
             <input type="text" placeholder="Name" class="name" name="name" required>
             <input type="email" placeholder="Email" class="email" name="email" required>
@@ -24,11 +24,47 @@
         
     </form>
            <div class="form-link">
-        <p>Already signed-up?</p>
+        <p id="message"> Already signed-up?</p>
         <a href="/" class="login-link">login here</a>
         </div>
 
 
     </div>
+    <script>
+        const messageElem = document.getElementById('message');
+        const form = document.getElementById('sign-up');
+        form.addEventListener('submit', async (e) => {
+
+        e.preventDefault();//prevents the user from doing normal form submission
+        const formData = new FormData(form);
+
+        const name = formData.get('name');
+        const email= formData.get('email');
+        const password= formData.get('password');
+        const password2 = formData.get('password2');
+
+
+        const response = await fetch('/lecom/register', {
+            method: 'POST',
+            headers: {
+                'Content-Type' : 'application/json'
+            },
+            body: JSON.stringify({
+                name,
+                email,
+                password,
+                password2
+            })});
+
+            const data = await response.json();
+
+            //display error message
+            messageElem.innerHTML = data.message;
+
+            if(data.success === true) {
+                window.location.href = '/lecom/login';
+            }
+        });
+    </script>
 </body>
 </html>
