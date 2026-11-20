@@ -13,20 +13,60 @@
     
     <h1>Welcome</h1>
 
-    <form action="/lecom/login" method="post">
+    <form id='login-form'>
         
-            <input type="email" placeholder="Please enter your email" class="email" required>
-            <input type="password" placeholder="password" class="password" required>
+            <input type="email" placeholder="Please enter your email" class="email" name="email" required>
+            <input type="password" placeholder="password" class="password" name="password" required>
             <button class="form-btn" type="submit">Login</button>
         
     </form>
            <div class="form-link">
-          <p>Don't have an account?</p>
+          <p id="messages">Don't have an account?</p>
          <a href="/lecom/register" class="form-link">Sign-up here</a>
          </div>
 
     </div>
+<script>
+    const formElem = document.getElementById('login-form');
+    const messages= document.getElementById('messages');
+    
+    
+    formElem.addEventListener('submit', async (e) => {
+    e.preventDefault();
 
+    const formData = new FormData(formElem);
+    const email = formData.get('email');
+    const password = formData.get('password');
+
+
+    const response = await fetch('/lecom/login' , {
+        method: 'POST',
+        headers: {
+        'Content-Type' : 'application/json'
+         
+        },
+        body:JSON.stringify({
+            email,
+            password
+        })});
+
+        const data = await response.json();
+
+       //to display errors
+        messages.innerHTML = data.message;
+
+        //when the login/authentication was successful , we receive the accessToken from the backend
+        const accessToken = data.accessToken;
+
+
+        if(data.success === true) {
+            window.location.href = '/index.html'
+            messages.innerHTML = `Don't have an account?`
+        }
+
+
+    });
+</script>
     
 </body>
 </html>

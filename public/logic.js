@@ -9,9 +9,43 @@ let receivedComplaints = [];
 let pendingComplaints = [];
 let solvedComplaints = [];
 
+//to obtain a new refresh token after the user logs in
+let accessToken = null;
+
+const refreshAccessToken = async () => {
+    try{
+    const response = await fetch('/lecom/refreshAccessToken', {
+       method: 'POST',
+       credentials: 'include'
+    });
+
+   
+    const data = await response.json();
+
+    if(!data.success){
+        throw new Error(`Failed ${data.error}`);//sending the error message to catch
+    }
+    accessToken = data.accessToken;
+
+    return accessToken;
+} catch (error) {
+    console.log(error.message);
+    console.log(error.stack);
+    throw error;
+}
+}
+
+refreshAccessToken();
+
+
 const updateAirtimeComplaints = async () => {
     try{
-    const response = await fetch('/complaints/airtimecomplaints');
+    const response = await fetch('/complaints/airtimecomplaints', {
+        method: 'GET',
+        headers: {
+            authorization: `Bearer ${accessToken}`
+        }
+    });
     const complaints = await response.json();
 
      //CHECKING NO. OF RECEIVED COMPLAINS WHEN THE PAGE LOADS
@@ -46,15 +80,20 @@ const updateAirtimeComplaints = async () => {
         airtimeList.innerHTML += listHTML;
       
     })} catch(error) {
-       console,log(error);
+       console.log(error);
     };
        }
 
-updateAirtimeComplaints(); 
+updateAirtimeComplaints();
 
 const updateNetworkComplaints = async () => {
     try{
-    const response = await fetch('/complaints/networkcomplaints');
+    const response = await fetch('/complaints/networkcomplaints',{
+        method:'GET',
+        headers:{
+            authorization: `Bearer ${accessToken}`
+        }
+    });
     const complaints = await response.json();
 
     //CHECKING NO. OF RECEIVED COMPLAINS WHEN THE PAGE LOADS
@@ -93,7 +132,7 @@ const updateNetworkComplaints = async () => {
         networkList.innerHTML += listHTML;
       
     })} catch(error) {
-       console,log(error);
+       console.log(error);
     };
        }
 
@@ -108,7 +147,10 @@ airtimeList.addEventListener('click',async (event) => {
 
 
             const response = await fetch(`/airtimecomplaints/delete/${complaintId}`,{
-                method: 'DELETE'
+                method: 'DELETE',
+                headers: {
+                    authorization: `Bearer ${accessToken}`
+            }
             });
             const data = await response.json();
             
@@ -153,7 +195,10 @@ networkList.addEventListener('click',async (event) => {
         const complaintId = complaintItem.dataset.id;
 
             const response = await fetch(`/networkcomplaints/delete/${complaintId}`,{
-                method: 'DELETE'
+                method: 'DELETE',
+                headers: {
+                authorization: `Bearer ${accessToken}`
+                }
             });
             const data = await response.json();
 

@@ -4,14 +4,17 @@ dotenv.config({
 });
 const express = require('express');
 const app = express();
-const authRouter = require('./routes/sign-up.js');
+const signUpRouter = require('./routes/sign-up.js');
+const loginRouter = require('./routes/auth.js');
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.set("view engine","ejs");
 const {complaints} = require('./data');
 const pool = require('./database/db.js');
-const { error } = require('console');
-
+const cookieParser= require('cookie-parser');
+app.use(cookieParser());
+const refreshAccessToken = require('./routes/refresh-access-Token');
+const verifyToken = require('./public/middleware/verifyToken.js')
 
 app.get('/',(req,res) => {
    res.render('login');
@@ -25,14 +28,15 @@ app.get('/lecom/register', (req,res) => {
 });
 
 
-app.use('/lecom/register',authRouter);
+app.use('/lecom/register',signUpRouter);
+app.use('/lecom/login',loginRouter);
+app.use('/lecom/refreshAccessToken',refreshAccessToken);//to create a new access token after the user logs in
+
 
 //To load the login page when the user clicks the login link in the sign-up page
 app.get('/lecom/login', (req,res) => {
     res.render('login');
 }); 
-
-
 
 
 
@@ -68,7 +72,7 @@ app.get('/complaints/networkcomplaints', async(req,res) => {
 });
 
 //DELETING AIRTIME COMPLAINTS AT THE DATABASE 
-app.delete('/airtimecomplaints/delete/:complaintId',async(req,res) => {
+app.delete('/airtimecomplaints/delete/:complaintId',verifyToken, async(req,res) => {
 
    const id = req.params.complaintId;
 
@@ -85,7 +89,7 @@ app.delete('/airtimecomplaints/delete/:complaintId',async(req,res) => {
     }
 });
 //DELETING NETWORK COMPLAINTS
-app.delete('/networkcomplaints/delete/:complaintId',async(req,res) => {
+app.delete('/networkcomplaints/delete/:complaintId',verifyToken, async(req,res) => {
    const id = req.params.complaintId;
 
     try{
