@@ -15,12 +15,11 @@ const cookieParser= require('cookie-parser');
 app.use(cookieParser());
 const refreshAccessToken = require('./routes/refresh-access-Token');
 const verifyToken = require('./public/middleware/verifyToken.js')
+const refreshToken = require('./routes/refreshToken.js');
 
 app.get('/',(req,res) => {
    res.render('login');
 });
-
-app.use(express.static('./public'));
 
 //To load the register page when the user clicks the sign-up link in the login page
 app.get('/lecom/register', (req,res) => {
@@ -31,12 +30,16 @@ app.get('/lecom/register', (req,res) => {
 app.use('/lecom/register',signUpRouter);
 app.use('/lecom/login',loginRouter);
 app.use('/lecom/refreshAccessToken',refreshAccessToken);//to create a new access token after the user logs in
+app.use('/lecom/refreshToken',refreshToken);
 
 
 //To load the login page when the user clicks the login link in the sign-up page
 app.get('/lecom/login', (req,res) => {
     res.render('login');
 }); 
+
+app.use(express.static('./public'));
+
 
 
 
@@ -103,7 +106,9 @@ app.delete('/networkcomplaints/delete/:complaintId',verifyToken, async(req,res) 
        console.log(`Delete of complaint ${id} failed due to ${error.message}`);
     }
 });
-//UPDATING COMPLAINTS AT THE FRONT END WHEN ADMIN'S DASHBOARD LOADS
+
+
+/*UPDATING COMPLAINTS AT THE FRONT END WHEN ADMIN'S DASHBOARD LOADS
 
 //FOR TOTAL RECEIVED COMPLAINTS
 app.get('/lecom/complaints/received',(req,res) => {
@@ -137,7 +142,7 @@ app.get('/lecom/complaints/solved',(req,res) => {
 app.get('/lecoms/complaints/list',(req,res) => {
     res.status(200).json(complaints);
 });
-
+*/
 //receiving the post request from Africa's talking to post it
 app.post('/ussd', (req,res) => {
     const {text} = req.body;

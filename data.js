@@ -1,2 +1,2 @@
-const complaints = [];
-module.exports = {complaints};
+/*const complaints = [];
+module.exports = {complaints};*/

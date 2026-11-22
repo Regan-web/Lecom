@@ -12,6 +12,7 @@ router.post('/', async (req,res) => {
      //check if the refreshToken exists 
      if(!refreshToken) {
        throw new Error('Null token');
+       
      }
     
   //verifying the token if it exists , this will return the users decoded payload details
@@ -27,7 +28,7 @@ router.post('/', async (req,res) => {
         secure:false, //true in deployment 
         maxAge:7 * 24 * 60 * 60 * 1000,
         path: '/'
-    })
+    });
 
     return res.status(200).json({
         success:true,
@@ -39,7 +40,7 @@ router.post('/', async (req,res) => {
         console.log(error.stack);
        return res.status(401).json({
         success:false,
-        error: error.message
+        error: 'Null refresh token'
         
        })
     }

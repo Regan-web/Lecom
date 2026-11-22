@@ -22,20 +22,57 @@ const refreshAccessToken = async () => {
    
     const data = await response.json();
 
-    if(!data.success){
-        throw new Error(`Failed ${data.error}`);//sending the error message to catch
+    if(!data.success ){
+     window.location.href = '/';
+        throw new Error(`Null token`);//sending the error message to catch
     }
     accessToken = data.accessToken;
 
     return accessToken;
 } catch (error) {
-    console.log(error.message);
-    console.log(error.stack);
     throw error;
 }
 }
 
 refreshAccessToken();
+
+//function to refresh the access token as the user sends the request 
+async function refreshToken() {
+        
+        let tokenExpired = false;
+
+        //when the token is not null but has expired
+        if(accessToken) {
+
+        const currentTime = Math.floor(Date.now() / 1000);
+        const payload = JSON.parse(atob(accessToken.split('.')[1]));
+
+
+        if( currentTime >= payload.exp ) {
+            tokenExpired = true;
+        }
+    }
+        
+        //code to send for a new access token when the old one  so we can use it to delete a complaint
+        //the code only runs if the access token is null or has expired
+        if(!accessToken || tokenExpired) {
+            const response = await fetch('/lecom/refreshToken',{
+                method:'POST',
+                credentials:'include'
+            });
+
+            const data = await response.json();
+
+            if(!data.success){
+           window.location.href = '/';//redirects the user to login again if obtaining a new access token failed to refresh
+           return;
+            } 
+
+            accessToken = data.accessToken; // storing a new access token after the old one expires
+        }
+
+        return accessToken;
+    }
 
 
 const updateAirtimeComplaints = async () => {
@@ -144,6 +181,8 @@ airtimeList.addEventListener('click',async (event) => {
         const complaintItem = event.target.closest('li');
         const complaintId = complaintItem.dataset.id;
         
+//to obtain a new access token if the old one expires
+   accessToken = await refreshToken();
 
 
             const response = await fetch(`/airtimecomplaints/delete/${complaintId}`,{
@@ -152,6 +191,7 @@ airtimeList.addEventListener('click',async (event) => {
                     authorization: `Bearer ${accessToken}`
             }
             });
+
             const data = await response.json();
             
             console.log(`${data.message}`);
@@ -193,6 +233,10 @@ networkList.addEventListener('click',async (event) => {
         const deleteButtonId = event.target.dataset.delId;
         const complaintItem = event.target.closest('li');
         const complaintId = complaintItem.dataset.id;
+
+//to obtain a new access token if the old one expires
+   accessToken = await refreshToken();
+       
 
             const response = await fetch(`/networkcomplaints/delete/${complaintId}`,{
                 method: 'DELETE',
