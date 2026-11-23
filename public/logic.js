@@ -3,6 +3,7 @@ const pendingCount = document.getElementById('pending-count');
 const solvedCount = document.getElementById('solved-count');
 const airtimeList = document.getElementById('airtime-list');
 const networkList = document.getElementById('network-list');
+const logoutLink = document.querySelector('.nav-link');
 
 
 let receivedComplaints = [];
@@ -64,7 +65,7 @@ async function refreshToken() {
             const data = await response.json();
 
             if(!data.success){
-           window.location.href = '/';//redirects the user to login again if obtaining a new access token failed to refresh
+           window.location.href = '/';//redirects the user to login again if obtaining a new access token failed to succeed
            return;
             } 
 
@@ -175,6 +176,24 @@ const updateNetworkComplaints = async () => {
 
 updateNetworkComplaints();
 
+//loging out the user 
+logoutLink.addEventListener('click', async(e) => {
+ e.preventDefault();
+
+ const response = await fetch('/lecom/logout',{
+    method: 'POST',
+    credentials:'include'
+ });
+
+ const data = await response.json();
+
+    
+    accessToken = null;//deleting the access token
+    window.location.href = '/'//logging out the user
+
+
+});
+
 airtimeList.addEventListener('click',async (event) => {
     if (event.target.classList.contains('delete-btn')) {
         const deleteButtonId = event.target.dataset.delId;
@@ -193,6 +212,13 @@ airtimeList.addEventListener('click',async (event) => {
             });
 
             const data = await response.json();
+
+            //checking whether the access token was verified
+            if(!data.success) {
+                console.log(`${data.message}`);
+                window.location.href = '/';
+                return;
+            }
             
             console.log(`${data.message}`);
 
@@ -246,7 +272,13 @@ networkList.addEventListener('click',async (event) => {
             });
             const data = await response.json();
 
-            console.log(`${data.message}`);
+            //checking whether the access token sent was valid 
+            if(!data.success){
+                console.log(`${data.message}`);
+                window.location.href='/';
+                return;
+            }
+
               
             complaintItem.remove();
 

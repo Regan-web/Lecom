@@ -83,7 +83,7 @@ app.delete('/airtimecomplaints/delete/:complaintId',verifyToken, async(req,res) 
      
    const result = await pool.query('DELETE FROM airtime_complaints WHERE id=$1 RETURNING *',[id]);
 
-    if(result.rows[0].length === 0) {
+    if(result.rows.length === 0) {
     res.status(401).json({message: `complaint ${id} does not exist`});
    }
   res.status(200).json({message: `complaint with id ${result.rows[0].id} has been successfully deleted`});
@@ -91,6 +91,8 @@ app.delete('/airtimecomplaints/delete/:complaintId',verifyToken, async(req,res) 
        console.log(`Delete of complaint ${id} failed due to ${error.message}`);
     }
 });
+
+
 //DELETING NETWORK COMPLAINTS
 app.delete('/networkcomplaints/delete/:complaintId',verifyToken, async(req,res) => {
    const id = req.params.complaintId;
@@ -98,7 +100,7 @@ app.delete('/networkcomplaints/delete/:complaintId',verifyToken, async(req,res) 
     try{
      
    const result = await pool.query('DELETE FROM network_complaints WHERE id=$1 RETURNING *',[id]);
-   if(result.rows[0].length === 0) {
+   if(result.rows.length === 0) {
     res.status(401).json({message: `complaint ${id} does not exist`});
    }
   res.status(200).json({message: `complaint with id ${result.rows[0].id} has been successfully deleted`});
@@ -562,6 +564,26 @@ pool.query('INSERT INTO airtime_complaints (category,phone,type,details) VALUES 
      
     
     console.log('request received');
+});
+
+//logging out a user 
+app.post('/lecom/logout' , async (req,res) => {
+
+  //deleting the refreshToken
+  //the accessToken will be deleted by the front-end
+  res.clearCookie('refreshToken', {
+    httpOnly:true,
+    sameSite:'lax', // 'strict' in local development
+    secure:false, //true in deployment 
+    path: '/'
+
+  });
+
+  console.log('logout successful');
+
+  return res.status(200).json({
+    success: true,
+  });
 });
 
 app.listen(5000,(req,res) => {

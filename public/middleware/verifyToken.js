@@ -2,6 +2,7 @@ const jwt = require('jsonwebtoken');
 const dotenv = require('dotenv').config();
 
 const verfiyToken = (req,res,next) => {
+
     try{
 
     const authHeader = req.headers.authorization;
@@ -45,10 +46,19 @@ const verfiyToken = (req,res,next) => {
 
 }catch(error) {
     console.log(error)
+    //delete any refresh token if any exists , for if the verification of the access token failed
+    //then the any refresh token that exists is invalid and the user has to log in again
+        res.clearCookie('refreshToken',{
+        httpOnly:true,
+        sameSite:'lax', // 'strict' in local development
+        secure:false, //true in deployment 
+        path: '/'
+        })
+    }
     return res.status(401).json({
         success:false,
         message:'Unexpected error occured'
     });
-}};
+};
 
 module.exports = verfiyToken;

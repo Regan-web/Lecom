@@ -33,7 +33,7 @@ res.cookie('refreshToken',tokens.refreshToken, {
     });
 
 
-//sending the access token to the front end 
+//sending the access token to the front-end 
 return res.status(200).json({
     success:true,
     accessToken: tokens.accessToken
@@ -49,7 +49,6 @@ res.clearCookie('refreshToken',{
         httpOnly:true,
         sameSite:'lax', // 'strict' in local development
         secure:false, //true in deployment 
-        maxAge:7 * 24 * 60 * 60 * 1000,
         path: '/'
     });
 

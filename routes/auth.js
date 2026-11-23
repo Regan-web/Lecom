@@ -32,7 +32,7 @@ router.post('/', async(req,res) => {
   if(result.rows.length === 0) {
     return res.status(401).json({
         success:false,
-        message:'Error ,email does not exist'
+        message:'Invalid email or password'
     })};
 
 

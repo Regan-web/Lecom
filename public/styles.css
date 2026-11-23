@@ -28,9 +28,22 @@
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font);
+  font-family: 'Inter',sans-serif;
   font-size: 15px;
   line-height: 1.5;
+}
+
+.nav-link{
+  text-decoration: none;
+  color:white;
+  font-size: medium;
+  transition:0.3s ease;
+}
+
+.nav-link:hover{
+  color: blue;
+  border-bottom: 1px solid blue;
+  cursor:pointer;
 }
 
 .remove-btn {
